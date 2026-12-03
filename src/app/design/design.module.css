@@ -1,0 +1,146 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.world {
+  position: absolute;
+  left: calc(50% + 34px);
+  top: calc(50% + 24px);
+  transform-origin: center center;
+}
+.artLabel {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.artboard {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(64, 46, 26, 0.08);
+}
+.shape {
+  position: absolute;
+  display: flex;
+  user-select: none;
+  overflow: visible;
+}
+.shape:hover { outline: 1.5px solid rgba(255, 91, 46, 0.5); outline-offset: 0; }
+.textEdit {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: rgba(255, 229, 220, 0.6);
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  padding: 0;
+}
+.selBox {
+  position: absolute;
+  border: 2px solid var(--coral);
+  pointer-events: none;
+  margin: -1px;
+  box-sizing: content-box;
+}
+.handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: #fff;
+  border: 2px solid var(--coral);
+  z-index: 2;
+}
+.sizeBadge {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.contextBar {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(64, 46, 26, 0.15);
+  z-index: 3;
+}
+.contextBar button { padding: 5px 9px; border-radius: 999px; }
+.contextBar button:hover { background: rgba(255, 255, 255, 0.12); }
+.ctxSwatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  border: 1.5px solid #fff;
+  margin: 0 6px 0 2px;
+}
+.comment {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 8px;
+  background: #fff;
+  border-radius: 999px 999px 999px 4px;
+  box-shadow: 0 12px 32px rgba(64, 46, 26, 0.14);
+  z-index: 4;
+  white-space: nowrap;
+}
+.comment b { display: block; font-size: 11px; }
+.comment p { margin: 0; font-size: 12px; color: var(--ink-2); }
+.resolve {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 12px;
+}
+.resolve:hover { background: var(--teal-soft); }
+.code {
+  margin: 0 16px 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #f3efe8;
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 520px;
+  white-space: pre;
+}
+.textField {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+}
+.textField:focus { border-color: var(--coral); }
