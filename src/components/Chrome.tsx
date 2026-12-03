@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 
 const MODES: { href: string; label: string; icon: IconName; soft: string }[] = [
@@ -36,7 +36,7 @@ export function Dock() {
         );
       })}
       <div style={{ flex: 1 }} />
-      <span className="avatar" style={{ background: "var(--indigo)" }} title="我">A</span>
+      <UserMenu />
     </nav>
   );
 }
@@ -166,5 +166,59 @@ export function Toggle({
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span className="switch" />
     </label>
+  );
+}
+
+type Me = { id: string; name: string; email: string };
+let mePromise: Promise<Me | null> | null = null;
+const loadMe = () => (mePromise ??= fetch("/api/auth/me").then((r) => (r.ok ? r.json() : null)).catch(() => null));
+
+/** Dock 底部的使用者頭像：點開顯示帳號與登出 */
+function UserMenu() {
+  const [me, setMe] = useState<Me | null>(null);
+  const [open, setOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { loadMe().then(setMe); }, []);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("keydown", esc);
+    return () => { window.removeEventListener("pointerdown", close); window.removeEventListener("keydown", esc); };
+  }, [open]);
+
+  const logout = async () => {
+    setLeaving(true);
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    mePromise = null;
+    location.replace("/login");
+  };
+
+  const initial = me?.name.trim().charAt(0).toUpperCase() || "·";
+  return (
+    <div ref={box} style={{ position: "relative" }}>
+      <button
+        className="avatar"
+        style={{ background: "var(--indigo)", width: 36, height: 36, borderRadius: 18, fontSize: 14 }}
+        aria-label={me ? `帳號：${me.name}` : "帳號"}
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {initial}
+      </button>
+      {open && (
+        <div className="card user-menu" role="menu">
+          <strong>{me?.name ?? "…"}</strong>
+          <small>{me?.email}</small>
+          <div className="divider" style={{ margin: "10px 0" }} />
+          <button className="btn" role="menuitem" style={{ width: "100%" }} onClick={logout} disabled={leaving}>
+            {leaving ? "登出中…" : "登出"}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

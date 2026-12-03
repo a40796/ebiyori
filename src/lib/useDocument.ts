@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Doc<T> = { id: string; kind: string; name: string; data: T | { blank: true } | null; updated_at: string };
@@ -28,7 +29,7 @@ export function useDocument<T>(id: string, delay = 800) {
 
   useEffect(() => {
     let alive = true;
-    fetch(`/api/docs/${id}`)
+    apiFetch(`/api/docs/${id}`)
       .then(async (r) => {
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? "載入失敗");
         return r.json();
@@ -45,7 +46,7 @@ export function useDocument<T>(id: string, delay = 800) {
     if (!body) return;
     pending.current = null;
     setStatus("saving");
-    inflight.current = fetch(`/api/docs/${id}`, {
+    inflight.current = apiFetch(`/api/docs/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

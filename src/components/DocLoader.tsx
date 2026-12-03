@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState, type ReactNode } from "react";
@@ -67,10 +68,10 @@ export function OpenLatest({ kind }: { kind: Kind }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const list = await fetch(`/api/docs?kind=${kind}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error("無法連線到資料庫"))));
+      const list = await apiFetch(`/api/docs?kind=${kind}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error("無法連線到資料庫"))));
       let id = list[0]?.id as string | undefined;
       if (!id) {
-        const created = await fetch("/api/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind }) }).then((r) => r.json());
+        const created = await apiFetch("/api/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind }) }).then((r) => r.json());
         id = created.id;
       }
       if (alive) router.replace(`${KIND_PATH[kind]}/${id}`);

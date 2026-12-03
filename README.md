@@ -16,6 +16,7 @@
 | 插畫 | Canvas 2D：多圖層、壓感、平滑、油漆桶、滴管 |
 | 3D | three.js + React Three Fiber + drei |
 | 後端 | Next.js Route Handlers + node-postgres |
+| 登入 | JWT（jsonwebtoken）+ bcrypt，httpOnly cookie 或 `Authorization: Bearer` |
 | 資料庫 | PostgreSQL 13+ |
 
 ---
@@ -41,23 +42,43 @@
 - 材質球卡片：亮面塑膠、金屬、玻璃、布料，金屬度與粗糙度滑桿
 - 轉台動畫時間軸、透視 / 正交、線框模式、匯出 `.glb`
 
+## 帳號與登入
+
+- Email + 密碼註冊、登入，密碼用 bcrypt 雜湊後存進 `users` 資料表
+- 登入成功會發一組 JWT：網頁存在 httpOnly cookie，其他 App 可用回傳的 `token` 帶 `Authorization: Bearer <token>`
+- 每個作品都屬於一個帳號，只看得到、改得到自己的作品；未登入呼叫 API 會回 401，頁面會導到登入頁
+- 新帳號會自動放入三個範例作品
+
+| API | 說明 |
+|---|---|
+| `POST /api/auth/register` | `{ name, email, password }`，回傳 `{ token, user }` |
+| `POST /api/auth/login` | `{ email, password }`，回傳 `{ token, user }` |
+| `POST /api/auth/logout` | 清除登入 cookie |
+| `GET /api/auth/me` | 目前登入的使用者 |
+
 ## 存檔
 
 作品會自動存進 PostgreSQL（停手約一秒後儲存），首頁列出所有作品與縮圖。
 
-- 第一次連線時會自動建立 `documents` 資料表，並放入三個範例作品
+- 第一次連線時會自動建立 `users` 與 `documents` 資料表
 - UI 設計與 3D 以 JSON 儲存；插畫的每個圖層存成 PNG
 
 ## 本機執行
 
 ```bash
 npm install
-cp .env.example .env.local   # 改成你的 PostgreSQL 連線字串
+cp .env.example .env.local   # 改成你的 PostgreSQL 連線字串，並換一組 JWT_SECRET
 createdb ebiyori
 npm run dev
 ```
 
-打開 http://localhost:3000 即可使用。
+打開 http://localhost:3000 註冊帳號即可使用。
+
+升級前就存在、還沒有擁有者的作品，可以在註冊後指派給自己：
+
+```bash
+npm run claim -- you@example.com
+```
 
 ### 正式版
 

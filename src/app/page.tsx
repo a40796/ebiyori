@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -75,7 +76,7 @@ export default function Home() {
   const [creating, setCreating] = useState<Kind | null>(null);
 
   useEffect(() => {
-    fetch("/api/docs")
+    apiFetch("/api/docs")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("無法連線到資料庫"))))
       .then(setDocs)
       .catch((e) => setErr(String(e.message ?? e)));
@@ -84,7 +85,7 @@ export default function Home() {
   const create = async (kind: Kind) => {
     setCreating(kind);
     try {
-      const r = await fetch("/api/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind }) });
+      const r = await apiFetch("/api/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind }) });
       if (!r.ok) throw new Error("新增失敗");
       const d = await r.json();
       router.push(`${KINDS[kind].href}/${d.id}`);
@@ -96,7 +97,7 @@ export default function Home() {
 
   const remove = async (d: DocRow) => {
     if (!window.confirm(`確定要刪除「${d.name}」嗎？刪除後無法復原。`)) return;
-    const r = await fetch(`/api/docs/${d.id}`, { method: "DELETE" });
+    const r = await apiFetch(`/api/docs/${d.id}`, { method: "DELETE" });
     if (r.ok) setDocs((all) => all?.filter((x) => x.id !== d.id) ?? null);
   };
 
