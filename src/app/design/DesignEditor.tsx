@@ -401,7 +401,7 @@ export default function DesignEditor({ doc, status, save }: EditorProps<DesignDa
               <div key={c.id} className={s.comment} style={{ left: c.x, top: c.y }} onPointerDown={(e) => e.stopPropagation()}>
                 <span className="avatar" style={{ background: c.color, border: 0 }}>{c.who}</span>
                 <div>
-                  <b>{c.who === "M" ? "Mia" : "Albert"}</b>
+                  <b>{c.who === "M" ? "Mia" : "我"}</b>
                   <p>{c.text}</p>
                 </div>
                 <button aria-label="解決留言" className={s.resolve} onClick={() => setComments((all) => all.filter((x) => x.id !== c.id))}>✓</button>

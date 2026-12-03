@@ -15,7 +15,7 @@ const notoSerif = Noto_Serif_TC({
 });
 
 export const metadata: Metadata = {
-  title: "繪圖App",
+  title: "絵日和 · ebiyori",
   description: "介面、插畫與 3D 在同一張畫布上完成",
 };
 

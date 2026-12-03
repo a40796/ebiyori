@@ -108,7 +108,7 @@ export default function Home() {
       <div className={styles.scroll}>
         <header className={styles.header}>
           <div>
-            <p className={styles.kicker}>早安，Albert</p>
+            <p className={styles.kicker}>絵日和 · ebiyori</p>
             <h1 className={styles.h1}>今天想畫點什麼？</h1>
           </div>
           <div style={{ flex: 1 }} />

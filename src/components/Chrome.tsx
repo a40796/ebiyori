@@ -17,7 +17,7 @@ export function Dock() {
   const path = usePathname();
   return (
     <nav aria-label="模式" className="dock card" style={{ borderRadius: 24 }}>
-      <div className="logo" aria-hidden="true">繪</div>
+      <div className="logo" title="絵日和 · ebiyori" aria-hidden="true">絵</div>
       <div className="dock-sep" />
       {MODES.map((m) => {
         const on = m.href === "/" ? path === "/" : path.startsWith(m.href);
@@ -36,7 +36,7 @@ export function Dock() {
         );
       })}
       <div style={{ flex: 1 }} />
-      <span className="avatar" style={{ background: "var(--indigo)" }} title="Albert">A</span>
+      <span className="avatar" style={{ background: "var(--indigo)" }} title="我">A</span>
     </nav>
   );
 }
