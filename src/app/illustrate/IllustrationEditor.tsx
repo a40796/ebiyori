@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPE } from "react";
-import { Avatars, Dock, Slider, Toggle, Toolbar, TopBar, type Tool } from "@/components/Chrome";
+import { Avatars, Dock, MobileSheets, Slider, Toggle, Toolbar, TopBar, type Tool } from "@/components/Chrome";
 import { Icon } from "@/components/Icon";
 import { hexToRgb, hsvToHex, hexToHsv } from "./color";
 import { DocTitle, STATUS_TEXT, type EditorProps } from "@/components/DocLoader";
@@ -35,6 +35,11 @@ const BLENDS: [GlobalCompositeOperation, string][] = [["source-over", "正常"],
 const W = 1040;
 const H = 1300;
 const SCALE = 2; // 內部解析度 / 設計稿座標
+/** 預設縮放：桌面 100%，手機縮到畫紙放得進螢幕 */
+const fitZoom = () =>
+  typeof window === "undefined" || window.innerWidth > 768
+    ? 1
+    : +Math.min(1, (window.innerWidth - 24) / (W / SCALE), (window.innerHeight - 300) / (H / SCALE)).toFixed(2);
 
 let seq = 0;
 
@@ -139,7 +144,7 @@ export default function IllustrationEditor({ doc, status, save }: EditorProps<Il
   const [pressure, setPressure] = useState(true);
   const [color, setColor] = useState("#E8602C");
   const [recent, setRecent] = useState<string[]>(RING);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(fitZoom);
   const [rot, setRot] = useState(0);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
@@ -572,9 +577,11 @@ export default function IllustrationEditor({ doc, status, save }: EditorProps<Il
         <button onClick={() => setRot((r) => (r + 15) % 360)} title="點一下轉 15°">⟲ 旋轉 {rot}°</button>
         <span className="sep" />
         <button aria-label="縮小" onClick={() => setZoom((z) => Math.max(0.25, +(z - 0.1).toFixed(2)))}>－</button>
-        <button style={{ color: "var(--ink)" }} onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); setRot(0); }} title="重設檢視">{Math.round(zoom * 100)}%</button>
+        <button style={{ color: "var(--ink)" }} onClick={() => { setZoom(fitZoom()); setPan({ x: 0, y: 0 }); setRot(0); }} title="重設檢視">{Math.round(zoom * 100)}%</button>
         <button aria-label="放大" onClick={() => setZoom((z) => Math.min(4, +(z + 0.1).toFixed(2)))}>＋</button>
       </div>
+
+      <MobileSheets left="圖層" right="筆刷與顏色" />
 
       {/* 右：筆刷與顏色 */}
       <aside aria-label="筆刷與顏色" className="panel-right card">

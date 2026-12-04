@@ -449,3 +449,85 @@ input[type="range"]::-moz-range-thumb {
 }
 .user-menu strong { display: block; font-size: 14px; }
 .user-menu small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
+
+.sheet-switch { display: none; }
+.dock-spacer { flex: 1; }
+
+/* ───────── 手機版（≤ 768px） ───────── */
+@media (max-width: 768px) {
+  :root { --dock-h: 64px; --safe-b: max(10px, env(safe-area-inset-bottom)); }
+
+  /* Dock 改成底部分頁列 */
+  .dock {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: var(--safe-b);
+    width: auto;
+    height: var(--dock-h);
+    padding: 0 10px;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 4px;
+    z-index: 40;
+  }
+  .dock .logo, .dock-sep { display: none; }
+  .dock-spacer { flex: 0; }
+  .dock-btn { width: auto; flex: 1; gap: 2px; }
+  .dock-tile { width: 40px; height: 34px; border-radius: 12px; }
+  .user-menu { left: auto; right: -4px; bottom: calc(100% + 16px); }
+
+  /* 頂列：第一行作品名稱，第二行工具列 */
+  .topbar { left: 10px; right: 10px; top: 10px; flex-wrap: wrap; gap: 8px; }
+  .doc-chip { flex: 1; min-width: 0; padding: 10px 14px; }
+  .doc-chip small { display: none; }
+  .doc-title { max-width: 100%; width: 100%; }
+  .topbar-right { gap: 6px; }
+  .topbar-right .avatars { display: none; }
+  .topbar-right .btn { padding: 9px 12px; font-size: 12px; }
+  .topbar-center { order: 3; flex-basis: 100%; }
+  .toolbar { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tool { width: 38px; height: 38px; flex-shrink: 0; }
+
+  /* 左右面板：預設收起，用 .sheet-switch 打開成底部抽屜 */
+  .sheet-switch {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--safe-b) + var(--dock-h) + 10px);
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    z-index: 35;
+  }
+  .sheet-switch .pill { font-size: 13px; padding: 7px 16px; }
+  .panel-left, .panel-right { display: none; }
+  .workspace[data-sheet="left"] .panel-left,
+  .workspace[data-sheet="right"] .panel-right {
+    display: flex;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: calc(var(--safe-b) + var(--dock-h) + 62px);
+    width: auto;
+    max-height: min(56dvh, calc(100dvh - 260px));
+    z-index: 30;
+    box-shadow: var(--shadow-strong);
+  }
+  .workspace[data-sheet="left"] .panel-left { overflow: auto; gap: 10px; border-radius: 22px; }
+  .workspace[data-sheet="left"] .panel-left > * { flex-shrink: 0; max-height: none; }
+
+  /* 底部浮動膠囊（縮放、復原）移到頂列下方 */
+  .float-pill {
+    top: 118px;
+    bottom: auto;
+    left: 50% !important;
+    transform: translateX(-50%);
+    padding: 4px 6px;
+    font-size: 12px;
+    gap: 2px;
+    white-space: nowrap;
+  }
+}

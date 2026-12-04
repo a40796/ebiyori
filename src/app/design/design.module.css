@@ -144,3 +144,7 @@
   outline: none;
 }
 .textField:focus { border-color: var(--coral); }
+
+@media (max-width: 768px) {
+  .world { left: 50%; top: calc(50% + 10px); }
+}

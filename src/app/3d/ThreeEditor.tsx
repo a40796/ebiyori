@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { Avatars, Dock, Slider, Toggle, Toolbar, TopBar, type Tool } from "@/components/Chrome";
+import { Avatars, Dock, MobileSheets, Slider, Toggle, Toolbar, TopBar, type Tool } from "@/components/Chrome";
 import { Icon, type IconName } from "@/components/Icon";
 import { MATS, type MatPreset, type Obj, type Prim, type TMode, type Vec3 } from "./types";
 import { DocTitle, STATUS_TEXT, type EditorProps } from "@/components/DocLoader";
@@ -260,6 +260,8 @@ export default function ThreeEditor({ doc, status, save }: EditorProps<SceneData
           <span style={{ opacity: 0.6 }}>{objects.length} 個物件</span>
         </div>
       </section>
+
+      <MobileSheets left="場景大綱" right="屬性" />
 
       {/* 右：物件屬性 */}
       <aside aria-label="物件屬性" className="panel-right card">

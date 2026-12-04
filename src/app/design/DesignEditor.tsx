@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from "react";
-import { Avatars, Dock, Slider, Toggle, Toolbar, TopBar, type Tool } from "@/components/Chrome";
+import { Avatars, Dock, MobileSheets, Slider, Toggle, Toolbar, TopBar, type Tool } from "@/components/Chrome";
 import { Icon, type IconName } from "@/components/Icon";
 import { DocTitle, STATUS_TEXT, type EditorProps } from "@/components/DocLoader";
 import { isBlank } from "@/lib/useDocument";
@@ -41,6 +41,8 @@ const KEYS: Record<string, ToolId> = { v: "select", f: "frame", r: "rect", o: "e
 const TYPE_ICON: Record<ShapeType, IconName> = { frame: "frame", rect: "square", ellipse: "circle", text: "text" };
 const PALETTE = ["#3D4BE0", "#FF5B2E", "#0FA58A", "#FFC53D", "#1C1B19", "#FFE5DC", "#E4E7FF", "#D9F3EC", "#FFFFFF"];
 const ART_W = 720;
+/** 預設縮放：桌面 92%，手機依螢幕寬度縮到放得下 */
+const fitZoom = () => (typeof window === "undefined" || window.innerWidth > 768 ? 0.92 : +Math.min(0.92, (window.innerWidth - 24) / ART_W).toFixed(2));
 const ART_H = 640;
 
 const uid = () => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -143,7 +145,7 @@ export default function DesignEditor({ doc, status, save }: EditorProps<DesignDa
   }, [shapes, comments, save]);
   const [sel, setSel] = useState<string | null>(null);
   const [tool, setTool] = useState<ToolId>("select");
-  const [zoom, setZoom] = useState(0.92);
+  const [zoom, setZoom] = useState(fitZoom);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [tab, setTab] = useState<"style" | "code">("style");
   const [page, setPage] = useState("首頁");
@@ -445,9 +447,11 @@ export default function DesignEditor({ doc, status, save }: EditorProps<DesignDa
       {/* 縮放 */}
       <div className="float-pill card" style={{ left: "calc(50% - 50px)" }}>
         <button aria-label="縮小" onClick={() => setZoom((z) => Math.max(0.25, +(z - 0.1).toFixed(2)))}>－</button>
-        <button onClick={() => { setZoom(0.92); setPan({ x: 0, y: 0 }); }} title="重設縮放" style={{ color: "var(--ink)", minWidth: 52 }}>{Math.round(zoom * 100)}%</button>
+        <button onClick={() => { setZoom(fitZoom()); setPan({ x: 0, y: 0 }); }} title="重設縮放" style={{ color: "var(--ink)", minWidth: 52 }}>{Math.round(zoom * 100)}%</button>
         <button aria-label="放大" onClick={() => setZoom((z) => Math.min(3, +(z + 0.1).toFixed(2)))}>＋</button>
       </div>
+
+      <MobileSheets left="圖層" right="屬性" />
 
       {/* 右：屬性 */}
       <aside aria-label="屬性" className="panel-right card">

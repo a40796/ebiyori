@@ -107,3 +107,22 @@
 .file:hover .delete, .delete:focus-visible { opacity: 1; }
 .delete:hover { color: var(--coral-dark); }
 .quickCard:disabled { opacity: 0.7; cursor: progress; }
+
+@media (max-width: 768px) {
+  .scroll { left: 0; padding: 20px 16px calc(var(--safe-b) + var(--dock-h) + 28px); }
+  .header { flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .header > div[style] { display: none; }
+  .h1 { font-size: 28px; }
+  .search { width: 100%; padding: 11px 16px; }
+  .search input { font-size: 16px; }
+  .quick { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+  .quickCard { padding: 12px 14px; gap: 12px; }
+  .quickIcon { width: 44px; height: 44px; border-radius: 14px; }
+  .quickCard strong { font-size: 15px; }
+  .filterRow { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .thumb { height: 116px; margin: 6px; border-radius: 14px; }
+  .fileMeta { padding: 4px 10px 12px; gap: 8px; }
+  .fileMeta strong { font-size: 13px; }
+  .delete { opacity: 1; top: 12px; right: 12px; width: 28px; height: 28px; }
+}

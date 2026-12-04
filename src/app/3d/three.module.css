@@ -110,3 +110,11 @@
 }
 .mats button[aria-pressed="true"] { background: var(--coral-soft); color: var(--ink); font-weight: 700; }
 .mats span { width: 36px; height: 36px; border-radius: 18px; }
+
+@media (max-width: 768px) {
+  .viewport { left: 10px; right: 10px; top: 112px; bottom: calc(var(--safe-b) + var(--dock-h) + 62px); border-radius: 20px; }
+  .viewPills { left: 10px; top: 10px; flex-wrap: wrap; }
+  .timeline { left: 10px; right: 10px; bottom: 10px; transform: none; gap: 8px; font-size: 11px; }
+  .timeline > span:last-child { display: none; }
+  .scrub { width: auto; flex: 1; min-width: 0; }
+}

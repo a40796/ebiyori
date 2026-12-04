@@ -35,7 +35,7 @@ export function Dock() {
           </Link>
         );
       })}
-      <div style={{ flex: 1 }} />
+      <div className="dock-spacer" />
       <UserMenu />
     </nav>
   );
@@ -219,6 +219,32 @@ function UserMenu() {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * 手機版：左右面板改成底部抽屜，用這排按鈕切換。
+ * 在 .workspace 上標記 data-sheet，CSS 依此顯示對應的面板（桌面版不顯示這排按鈕）。
+ */
+export function MobileSheets({ left, right }: { left: string; right: string }) {
+  const [open, setOpen] = useState<"left" | "right" | null>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const ws = bar.current?.closest(".workspace") as HTMLElement | null;
+    if (!ws) return;
+    if (open) ws.dataset.sheet = open;
+    else delete ws.dataset.sheet;
+  }, [open]);
+  const btn = (k: "left" | "right", label: string) => (
+    <button className="pill" aria-pressed={open === k} onClick={() => setOpen((o) => (o === k ? null : k))}>
+      {label}
+    </button>
+  );
+  return (
+    <div ref={bar} className="sheet-switch card" role="group" aria-label="面板">
+      {btn("left", left)}
+      {btn("right", right)}
     </div>
   );
 }

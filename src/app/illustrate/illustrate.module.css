@@ -143,3 +143,8 @@
   background: transparent;
   transform-origin: 7px 7px;
 }
+
+@media (max-width: 768px) {
+  .paper { left: 50%; top: calc(50% + 10px); }
+  .ring { display: none; }
+}
